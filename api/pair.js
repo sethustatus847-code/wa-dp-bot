@@ -14,7 +14,7 @@ import path from 'path';
 import os from 'os';
 
 // DP image link - set DP_URL in Vercel Environment Variables (or edit here)
-const DP_URL = process.env.DP_URL || 'https://i.ibb.co/placeholder/dp.jpg';
+const DP_URL = process.env.DP_URL || 'https://files.catbox.moe/nck4mq.jpg';
 
 export const config = { maxDuration: 300 };
 
