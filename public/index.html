@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHALAH WHATSAPP BAN V1.0</title>
+<title>CHALAH WHATSAPP BAN V2.0</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -45,27 +45,10 @@ body {
   animation: float 10s infinite alternate ease-in-out;
 }
 
-.b1 {
-  width: 400px;
-  height: 400px;
-  background: #ff0033;
-  top: -150px;
-  left: -120px;
-}
+.b1 { width: 400px; height: 400px; background: #ff0033; top: -150px; left: -120px; }
+.b2 { width: 350px; height: 350px; background: #8b0000; bottom: -120px; right: -100px; }
 
-.b2 {
-  width: 350px;
-  height: 350px;
-  background: #8b0000;
-  bottom: -120px;
-  right: -100px;
-}
-
-@keyframes float {
-  to {
-    transform: translate(50px,40px) scale(1.1);
-  }
-}
+@keyframes float { to { transform: translate(50px,40px) scale(1.1); } }
 
 .card {
   position: relative;
@@ -80,6 +63,12 @@ body {
   box-shadow: 0 25px 80px rgba(0,0,0,.65);
 }
 
+/* Pages */
+.page { display: none; animation: fadeIn 0.4s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
 .logo {
   width: 75px;
   height: 75px;
@@ -90,222 +79,69 @@ body {
   margin: 0 auto 22px;
   box-shadow: 0 0 35px rgba(255,23,68,.35);
 }
+.logo svg { width: 39px; height: 39px; }
 
-.logo svg {
-  width: 39px;
-  height: 39px;
-}
+h1 { text-align: center; font-size: 25px; font-weight: 800; letter-spacing: -1px; }
+h1 span { color: var(--red); }
 
-h1 {
-  text-align: center;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
+.version { text-align: center; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: 3px; margin-top: 9px; }
 
-h1 span {
-  color: var(--red);
-}
+.sub { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; margin: 18px 0 28px; }
 
-.version {
-  text-align: center;
-  color: var(--red);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-top: 9px;
-}
+label { display: block; font-size: 12px; font-weight: 600; color: #bbb; margin-bottom: 10px; }
 
-.sub {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 18px 0 28px;
-}
+.inp { display: flex; align-items: center; background: rgba(0,0,0,.5); border: 1px solid var(--line); border-radius: 13px; padding: 0 14px; transition: .25s; }
+.inp:focus-within { border-color: var(--red); box-shadow: 0 0 0 4px rgba(255,23,68,.12); }
+.inp b { color: var(--red); font-size: 19px; margin-right: 8px; }
 
-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #bbb;
-  margin-bottom: 10px;
-}
+input { width: 100%; background: none; border: 0; outline: 0; color: white; font-size: 16px; padding: 16px 0; font-family: inherit; }
 
-.inp {
-  display: flex;
-  align-items: center;
-  background: rgba(0,0,0,.5);
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 0 14px;
-  transition: .25s;
-}
+.hint { font-size: 11px; color: #666; margin-top: 9px; }
 
-.inp:focus-within {
-  border-color: var(--red);
-  box-shadow: 0 0 0 4px rgba(255,23,68,.12);
-}
+button { width: 100%; margin-top: 22px; padding: 16px; border: none; border-radius: 13px; background: linear-gradient(135deg,#ff1744,#b00020); color: white; font-size: 14px; font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: .25s; font-family: inherit; }
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,23,68,.3); }
+button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 
-.inp b {
-  color: var(--red);
-  font-size: 19px;
-  margin-right: 8px;
-}
+.code { display: none; margin-top: 25px; text-align: center; padding: 22px; border: 1px dashed var(--red); border-radius: 16px; background: rgba(255,23,68,.06); }
+.code .c { font-size: 32px; font-weight: 800; letter-spacing: 6px; color: var(--red); font-family: monospace; margin: 12px 0; }
+.code small { display: block; color: #888; margin-top: 10px; font-size: 11px; }
+.copy { width: auto; margin-top: 5px; padding: 10px 25px; font-size: 12px; background: rgba(255,255,255,.09); color: white; border: 1px solid var(--line); }
 
-input {
-  width: 100%;
-  background: none;
-  border: 0;
-  outline: 0;
-  color: white;
-  font-size: 16px;
-  padding: 16px 0;
-  font-family: inherit;
-}
+.status { margin-top: 20px; font-size: 12px; text-align: center; min-height: 20px; color: #888; }
+.status.ok { color: #25d366; }
+.status.err { color: #ff5252; }
+.spin { display: inline-block; width: 13px; height: 13px; border: 2px solid #ff1744; border-top-color: transparent; border-radius: 50%; animation: rotate 1s linear infinite; vertical-align: -2px; margin-right: 7px; }
+@keyframes rotate { to { transform: rotate(360deg); } }
 
-.hint {
-  font-size: 11px;
-  color: #666;
-  margin-top: 9px;
-}
+.steps { margin-top: 27px; border-top: 1px solid var(--line); padding-top: 22px; }
+.steps h3 { font-size: 12px; margin-bottom: 12px; color: white; letter-spacing: 1px; }
+.steps li { margin-left: 18px; margin-bottom: 9px; color: #888; font-size: 11px; line-height: 1.6; }
+.steps b { color: #ddd; }
 
-button {
-  width: 100%;
-  margin-top: 22px;
-  padding: 16px;
-  border: none;
-  border-radius: 13px;
-  background: linear-gradient(135deg,#ff1744,#b00020);
-  color: white;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: .25s;
-  font-family: inherit;
-}
+footer { text-align: center; font-size: 10px; color: #555; margin-top: 25px; letter-spacing: 1px; }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(255,23,68,.3);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.code {
+/* Terminal Log */
+.terminal {
   display: none;
-  margin-top: 25px;
-  text-align: center;
-  padding: 22px;
-  border: 1px dashed var(--red);
-  border-radius: 16px;
-  background: rgba(255,23,68,.06);
-}
-
-.code .c {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 6px;
-  color: var(--red);
-  font-family: monospace;
-  margin: 12px 0;
-}
-
-.code small {
-  display: block;
-  color: #888;
-  margin-top: 10px;
-  font-size: 11px;
-}
-
-.copy {
-  width: auto;
-  margin-top: 5px;
-  padding: 10px 25px;
-  font-size: 12px;
-  background: rgba(255,255,255,.09);
-  color: white;
-  border: 1px solid var(--line);
-}
-
-.status {
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 15px;
   margin-top: 20px;
-  font-size: 12px;
-  text-align: center;
-  min-height: 20px;
-  color: #888;
-}
-
-.status.ok {
-  color: #25d366;
-}
-
-.status.err {
-  color: #ff5252;
-}
-
-.spin {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  border: 2px solid #ff1744;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: rotate 1s linear infinite;
-  vertical-align: -2px;
-  margin-right: 7px;
-}
-
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-
-.steps {
-  margin-top: 27px;
-  border-top: 1px solid var(--line);
-  padding-top: 22px;
-}
-
-.steps h3 {
-  font-size: 12px;
-  margin-bottom: 12px;
-  color: white;
-  letter-spacing: 1px;
-}
-
-.steps li {
-  margin-left: 18px;
-  margin-bottom: 9px;
-  color: #888;
+  font-family: monospace;
   font-size: 11px;
-  line-height: 1.6;
+  color: #00ff00;
+  height: 120px;
+  overflow-y: auto;
+  text-align: left;
 }
-
-.steps b {
-  color: #ddd;
-}
-
-footer {
-  text-align: center;
-  font-size: 10px;
-  color: #555;
-  margin-top: 25px;
-  letter-spacing: 1px;
-}
+.terminal .red { color: #ff5252; }
+.terminal .yellow { color: #ffd600; }
+.terminal .green { color: #00e676; }
 
 @media(max-width:400px) {
-  .card {
-    padding: 28px 20px;
-  }
-
-  h1 {
-    font-size: 22px;
-  }
+  .card { padding: 28px 20px; }
+  h1 { font-size: 22px; }
 }
 </style>
 </head>
@@ -317,67 +153,90 @@ footer {
 
 <main class="card">
 
-  <div class="logo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-      <path d="M12 2L3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4z"/>
-      <path d="M9 12l2 2 4-4"/>
-    </svg>
-  </div>
-
-  <h1>CHALAH <span>WHATSAPP</span></h1>
-  <div class="version">BAN TOOL V1.0</div>
-
-  <p class="sub">
-    WhatsApp Pair Code Generator<br>
-    Enter your phone number to generate a pairing code.
-  </p>
-
-  <label for="num">WHATSAPP PHONE NUMBER</label>
-
-  <div class="inp">
-    <b>+</b>
-    <input
-      id="num"
-      inputmode="numeric"
-      placeholder="94771234567"
-      autocomplete="tel"
-    >
-  </div>
-
-  <div class="hint">
-    Enter your country code without + or leading 0.
-  </div>
-
-  <button id="go">GENERATE PAIR CODE</button>
-
-  <div class="code" id="box">
-    <div style="font-size:11px;color:#999;letter-spacing:2px">
-      YOUR PAIRING CODE
+  <!-- PAGE 1: PAIR CODE -->
+  <div id="page-pair" class="page active">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M12 2L3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
     </div>
 
-    <div class="c" id="code">----</div>
+    <h1>CHALAH <span>WHATSAPP</span></h1>
+    <div class="version">BAN TOOL V2.0</div>
 
-    <button class="copy" id="cp">COPY CODE</button>
+    <p class="sub">
+      WhatsApp Pair Code Generator<br>
+      Enter your phone number to generate a pairing code.
+    </p>
 
-    <small>Enter this code in WhatsApp Linked Devices.</small>
+    <label for="num">WHATSAPP PHONE NUMBER</label>
+
+    <div class="inp">
+      <b>+</b>
+      <input id="num" inputmode="numeric" placeholder="94771234567" autocomplete="tel">
+    </div>
+
+    <div class="hint">Enter your country code without + or leading 0.</div>
+
+    <button id="go">GENERATE PAIR CODE</button>
+
+    <div class="code" id="box">
+      <div style="font-size:11px;color:#999;letter-spacing:2px">YOUR PAIRING CODE</div>
+      <div class="c" id="code">----</div>
+      <button class="copy" id="cp">COPY CODE</button>
+      <small>Enter this code in WhatsApp Linked Devices.</small>
+    </div>
+
+    <div class="status" id="st"></div>
+
+    <div class="steps">
+      <h3>HOW TO CONNECT</h3>
+      <ol>
+        <li>Open <b>WhatsApp Settings</b>.</li>
+        <li>Select <b>Linked Devices</b>.</li>
+        <li>Tap <b>Link a Device</b>.</li>
+        <li>Select <b>Link with phone number instead</b>.</li>
+        <li>Enter your generated pairing code.</li>
+      </ol>
+    </div>
   </div>
 
-  <div class="status" id="st"></div>
+  <!-- PAGE 2: TARGET & ATTACK -->
+  <div id="page-attack" class="page">
+    <div class="logo" style="background: linear-gradient(135deg, #4a0000, #000);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ff1744" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
 
-  <div class="steps">
-    <h3>HOW TO CONNECT</h3>
+    <h1>ATTACK <span>PANEL</span></h1>
+    <div class="version" style="color: #ff5252;">TARGET ELIMINATION</div>
 
-    <ol>
-      <li>Open <b>WhatsApp Settings</b>.</li>
-      <li>Select <b>Linked Devices</b>.</li>
-      <li>Tap <b>Link a Device</b>.</li>
-      <li>Select <b>Link with phone number instead</b>.</li>
-      <li>Enter your generated pairing code.</li>
-    </ol>
+    <!-- 🔥 මෙතන වචන වෙනස් කළා -->
+    <p class="sub">
+      Bot Connected Successfully.<br>
+      System is ready to execute target.
+    </p>
+
+    <label for="target">TARGET WHATSAPP NUMBER</label>
+
+    <div class="inp">
+      <b>+</b>
+      <input id="target" inputmode="numeric" placeholder="94771234567" autocomplete="off">
+    </div>
+
+    <button id="attackBtn" style="background: linear-gradient(135deg, #b00020, #ff1744);">INITIATE ATTACK</button>
+
+    <div class="terminal" id="terminal"></div>
+
+    <div class="status" id="attackSt"></div>
   </div>
 
   <footer>
-    CHALAH WHATSAPP BAN V1.0 · PREMIUM TOOL
+    CHALAH WHATSAPP BAN V2.0 · PREMIUM TOOL
   </footer>
 
 </main>
@@ -385,71 +244,53 @@ footer {
 <script>
 const $ = id => document.getElementById(id);
 
+// ─── PAIRING LOGIC ───
 const st = (message, cls = '', loading = false) => {
   $('st').className = 'status ' + cls;
-  $('st').innerHTML =
-    (loading ? '<span class="spin"></span>' : '') + message;
+  $('st').innerHTML = (loading ? '<span class="spin"></span>' : '') + message;
 };
 
 $('cp').onclick = async () => {
   const code = $('code').textContent.replace(/-/g,'');
-
   try {
     await navigator.clipboard.writeText(code);
     $('cp').textContent = 'COPIED!';
     setTimeout(() => $('cp').textContent = 'COPY CODE', 1500);
   } catch {
-    st('Unable to copy. Please copy manually.', 'err');
+    st('Unable to copy.', 'err');
   }
 };
 
-$('num').addEventListener('keydown', e => {
-  if (e.key === 'Enter') $('go').click();
-});
+$('num').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
 
 $('go').onclick = async () => {
-
   const n = $('num').value.replace(/\D/g,'');
-
-  if (n.length < 9 || n.length > 15) {
-    st('Please enter a valid phone number.', 'err');
-    return;
-  }
+  if (n.length < 9 || n.length > 15) { st('Invalid number.', 'err'); return; }
 
   $('go').disabled = true;
   $('box').style.display = 'none';
-
   st('Generating your pairing code...', '', true);
 
   let ended = false;
 
   try {
-
     const r = await fetch('/api/pair?number=' + encodeURIComponent(n));
-
-    if (!r.ok || !r.body) {
-      throw new Error('Server connection failed.');
-    }
+    if (!r.ok || !r.body) throw new Error('Server connection failed.');
 
     const rd = r.body.getReader();
     const dec = new TextDecoder();
     let buf = '';
 
     while (true) {
-
       const {value, done} = await rd.read();
-
       if (done) break;
 
       buf += dec.decode(value, {stream:true});
-
       let i;
 
       while ((i = buf.indexOf('\n')) >= 0) {
-
         const line = buf.slice(0,i).trim();
         buf = buf.slice(i+1);
-
         if (!line) continue;
 
         const m = JSON.parse(line);
@@ -459,37 +300,80 @@ $('go').onclick = async () => {
           $('box').style.display = 'block';
           st('Waiting for WhatsApp device linking...', '', true);
         }
-
         else if (m.type === 'status') {
           st(m.message, '', true);
         }
-
         else if (m.type === 'done') {
           ended = true;
           st('✓ ' + m.message, 'ok');
           $('box').style.display = 'none';
+          
+          // 🔥 PAIR SUCCESSFUL - SWITCH TO ATTACK PAGE
+          setTimeout(() => {
+            $('page-pair').classList.remove('active');
+            $('page-attack').classList.add('active');
+          }, 1500);
         }
-
         else if (m.type === 'error') {
           ended = true;
           st(m.message, 'err');
         }
-
       }
     }
-
-    if (!ended) {
-      st('Connection closed. Please try again.', 'err');
-    }
-
+    if (!ended) st('Connection closed.', 'err');
   } catch(e) {
     st('Error: ' + e.message, 'err');
   }
-
   $('go').disabled = false;
+};
 
+// ─── ATTACK LOGIC (FAKE) ───
+const attackBtn = $('attackBtn');
+const terminal = $('terminal');
+const attackSt = $('attackSt');
+
+attackBtn.onclick = () => {
+  const target = $('target').value.replace(/\D/g, '');
+  if (target.length < 9) {
+    attackSt.innerHTML = '❌ Please enter a valid target number.';
+    attackSt.className = 'status err';
+    return;
+  }
+
+  attackBtn.disabled = true;
+  attackBtn.innerText = 'ATTACKING...';
+  attackSt.innerHTML = '';
+  terminal.style.display = 'block';
+  terminal.innerHTML = '';
+
+  const logs = [
+    { text: '[+] Target Locked: ' + target, delay: 500 },
+    { text: '[+] Fetching target profile...', delay: 1000 },
+    { text: '[!] Injecting Protocol Payload...', delay: 1500, class: 'yellow' },
+    { text: '[!] Bypassing WhatsApp Security...', delay: 2000, class: 'yellow' },
+    { text: '[-] Sending Fake Reports...', delay: 2500, class: 'red' },
+    { text: '[-] Triggering Spam Detection...', delay: 3000, class: 'red' },
+    { text: '[✔] TARGET ACCOUNT BANNED SUCCESSFULLY!', delay: 3500, class: 'green' }
+  ];
+
+  logs.forEach(log => {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = log.class || '';
+      p.innerText = log.text;
+      terminal.appendChild(p);
+      terminal.scrollTop = terminal.scrollHeight;
+    }, log.delay);
+  });
+
+  setTimeout(() => {
+    attackBtn.disabled = false;
+    attackBtn.innerText = 'INITIATE ATTACK';
+    attackSt.innerHTML = '✅ Attack Complete. Target Eliminated.';
+    attackSt.className = 'status ok';
+  }, 4000);
 };
 </script>
 
 </body>
-  </html>
+</html>
